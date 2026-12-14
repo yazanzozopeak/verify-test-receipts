@@ -15,3 +15,5 @@ description: Verify an agent's claims that tests ran, passed, or reproduced a bu
 Example: “Verify the tests the coding agent said were green” activates this skill. “Design tests for the new checkout” does not, unless you are verifying the resulting test run.
 
 The scoped before/after check detects changes that persist until the second reading; it cannot detect a change that is reverted mid-run. It does not attest to installed dependencies, environment variables, or ignored files. Use an isolated checkout for higher assurance. In PowerShell run the native command directly and save $LASTEXITCODE immediately; Bash pipefail is Bash-specific.
+
+For pytest, if neither current-run JUnit XML nor a trustworthy native runner report identifies the relevant passing test, label the result **not verified**. Never fall back to the exit code alone.
